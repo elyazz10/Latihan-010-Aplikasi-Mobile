@@ -39,6 +39,41 @@ Setelah itu, perangkat HP saya (**Vivo V30E**) beserta FCM token dari aplikasi F
 
 ---
 
+### 2. Cek Data User di Web Admin (`/users`)
+Setelah server Flask dijalankan di `http://localhost:5000` dan API Key disimpan, data dari database MySQL langsung tampil di menu **Data User**. Akun **Ahmad Ilyas** sudah muncul dengan keterangan **1 device** terdaftar.
+
+![Data User di Web Admin](screenshots/web_data_user.jpg)
+
+---
+
+### 3. Kirim Notifikasi dari Web Admin (`/`)
+Pengujian kirim notifikasi dari halaman utama Web Admin dengan mengisi:
+- **Kirim ke:** Satu user — `Ahmad Ilyas (kcelyaz@test.com · 1 device)`
+- **Judul:** `INFO DARURAT!!!!!`
+- **Isi Pesan:** `HIHUUUUUU PRANKKK EAKK`
+- **URL Gambar:** Link gambar banner
+- **Data Tambahan:** `kategori=pengumuman`
+
+![Form Kirim Notifikasi Web Admin](screenshots/web_kirim_notif.jpg)
+
+---
+
+### 4. Bukti Request & Response (`POST /api/notifications`)
+Begitu tombol **Kirim Notifikasi** ditekan, Web Admin memanggil endpoint `POST /api/notifications`.
+- Pada bagian **Request**, terlihat payload JSON dikirim ke `target_type: "user"` dengan `user_id: 11`.
+- Pada bagian **Response**, server mengembalikan `success: true` dengan pesan `"Notifikasi disimpan & dikirim"`, `recipient_count: 1`, `sent_count: 1`, `failed_count: 0`, dan `status: 200` dari FCM ke `kcelyaz@test.com`.
+
+![Request dan Response Pengiriman Notifikasi](screenshots/web_request_response.jpg)
+
+---
+
+### 5. Notifikasi Berhasil Masuk ke HP (Vivo V30E)
+Notifikasi yang dikirim dari Web Admin langsung masuk secara real-time di status bar HP Android lengkap dengan judul, isi pesan, dan gambarnya.
+
+![Notifikasi Masuk di HP](screenshots/hp_notif_masuk.jpg)
+
+---
+
 ## Cara Menjalankan
 
 1. Jalankan MySQL di **Laragon** (*Start All*), lalu import database `schema.sql` dan `seed.sql` lewat HeidiSQL atau terminal:

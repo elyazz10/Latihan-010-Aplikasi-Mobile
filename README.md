@@ -84,6 +84,20 @@ Notifikasi yang dikirim dari Web Admin langsung masuk secara real-time di status
 
 ---
 
+### 6. Uji Coba Kirim ke Token Beda Project Firebase (Error `403 SENDER_ID_MISMATCH`)
+Saya juga sempat mencoba kirim notifikasi ke user kedua (**Maharani kusuma dewi**, `user_id: 13`, HP Infinix) dari Web Admin dengan judul `TEST` dan isi pesan `WOI`.
+
+![Form Kirim Notifikasi ke User Kedua](screenshots/web_kirim_notif_gagal.jpg)
+
+Pas dicek di panel **Response**, notifikasinya tetap kesimpan di database, tapi pengiriman push FCM-nya gagal (`sent_count: 0`, `failed_count: 1`) dengan status **`403 PERMISSION_DENIED`** dan kode error **`SENDER_ID_MISMATCH`**.
+
+![Response Error 403 SENDER_ID_MISMATCH](screenshots/web_response_mismatch.jpg)
+
+**Kenapa bisa gagal?**  
+Ternyata token FCM dari HP Infinix tersebut diambil dari aplikasi dengan **project Firebase yang berbeda**, sedangkan `service-account.json` di backend ini cuma punya izin ngirim ke aplikasi yang satu project Firebase (`flutter-projectse1-74942`). Jadi biar bisa tembus `200 OK`, HP penerima harus install APK yang nyambung ke project Firebase yang sama.
+
+---
+
 ## Ringkasan Endpoint Backend
 - **Umum (tanpa header):** `GET /api/health` untuk cek status server.
 - **Admin API (header `X-API-Key`):**

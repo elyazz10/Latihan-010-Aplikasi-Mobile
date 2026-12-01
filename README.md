@@ -29,25 +29,33 @@ Di dalam collection tersebut ada 6 request yang dicoba:
 ## Alur Pengujian & Bukti Screenshot
 
 ### 1. Tambah Data User & Hubungkan Device di MySQL (HeidiSQL)
-Selain 5 user contoh bawaan dari `seed.sql`, saya menambahkan data user atas nama sendiri (**Ahmad Ilyas**, NIM `1125170130`, email `kcelyaz@test.com`) beserta `firebase_uid` dari akun Firebase ke tabel `users`.
+Selain 5 user contoh bawaan dari `seed.sql`, saya menambahkan 2 user baru ke tabel `users`:
+- **Ahmad Ilyas** (`id: 11`, NIM `1125170130`, email `kcelyaz@test.com`) beserta `firebase_uid` dari akun Firebase saya.
+- **Maharani kusuma dewi** (`id: 13`, NIM `1124160211`, email `kusumatest@gmail.com`) untuk sekalian uji coba kirim notifikasi ke device teman.
 
 ![Tabel Users di HeidiSQL](screenshots/db_users.jpg)
 
-Setelah itu, perangkat HP saya (**Vivo V30E**) beserta FCM token dari aplikasi Flutter kemarin dihubungkan ke `user_id` milik Ahmad Ilyas di tabel `devices`.
+Setelah itu, kedua HP dihubungkan ke tabel `devices` lewat kolom `user_id`:
+- **Vivo V30E** (`user_id: 11`) — HP saya sendiri yang terinstall aplikasi Flutter dari project Firebase ini.
+- **Infinix** (`user_id: 13`) — HP teman untuk bahan uji coba kirim ke token lain.
 
 ![Tabel Devices di HeidiSQL](screenshots/db_devices.jpg)
 
 ---
 
-### 2. Cek Data User di Web Admin (`/users`)
-Setelah server Flask dijalankan di `http://localhost:5000` dan API Key disimpan, data dari database MySQL langsung tampil di menu **Data User**. Akun **Ahmad Ilyas** sudah muncul dengan keterangan **1 device** terdaftar.
+### 2. Cek Data User & Device di Web Admin (`/users` & `/devices`)
+Setelah server Flask jalan di `http://localhost:5000` dan API Key disimpan, data dari database MySQL langsung tampil di menu **Data User**. Sekarang total ada **7 user**, dan akun **Ahmad Ilyas** serta **Maharani kusuma dewi** sama-sama tercatat punya **1 device**.
 
 ![Data User di Web Admin](screenshots/web_data_user.jpg)
+
+Di menu **Device** (`http://localhost:5000/devices`), kedua HP yang terdaftar (**Vivo V30E** dan **Infinix**) beserta potongan FCM token dan platform-nya juga langsung muncul.
+
+![Device Terdaftar di Web Admin](screenshots/web_devices.jpg)
 
 ---
 
 ### 3. Kirim Notifikasi dari Web Admin (`/`)
-Pengujian kirim notifikasi dari halaman utama Web Admin dengan mengisi:
+Pengujian kirim notifikasi dari halaman utama Web Admin ke akun sendiri dengan mengisi:
 - **Kirim ke:** Satu user — `Ahmad Ilyas (kcelyaz@test.com · 1 device)`
 - **Judul:** `INFO DARURAT!!!!!`
 - **Isi Pesan:** `HIHUUUUUU PRANKKK EAKK`
@@ -58,9 +66,9 @@ Pengujian kirim notifikasi dari halaman utama Web Admin dengan mengisi:
 
 ---
 
-### 4. Bukti Request & Response (`POST /api/notifications`)
+### 4. Bukti Request & Response Berhasil (`POST /api/notifications`)
 Begitu tombol **Kirim Notifikasi** ditekan, Web Admin memanggil endpoint `POST /api/notifications`.
-- Pada bagian **Request**, terlihat payload JSON dikirim ke `target_type: "user"` dengan `user_id: 11`.
+- Pada bagian **Request**, payload JSON dikirim ke `target_type: "user"` dengan `user_id: 11`.
 - Pada bagian **Response**, server mengembalikan `success: true` dengan pesan `"Notifikasi disimpan & dikirim"`, `recipient_count: 1`, `sent_count: 1`, `failed_count: 0`, dan `status: 200` dari FCM ke `kcelyaz@test.com`.
 
 ![Request dan Response Pengiriman Notifikasi](screenshots/web_request_response.jpg)
@@ -68,7 +76,7 @@ Begitu tombol **Kirim Notifikasi** ditekan, Web Admin memanggil endpoint `POST /
 ---
 
 ### 5. Notifikasi Berhasil Masuk ke HP (Vivo V30E)
-Notifikasi yang dikirim dari Web Admin langsung masuk secara real-time di status bar HP Android lengkap dengan judul, isi pesan, dan gambarnya.
+Notifikasi yang dikirim dari Web Admin langsung masuk secara real-time di status bar HP Vivo V30E lengkap dengan judul, isi pesan, dan gambarnya.
 
 <p align="center">
   <img src="screenshots/hp_notif_masuk.jpg" width="300" alt="Notifikasi Masuk di HP">

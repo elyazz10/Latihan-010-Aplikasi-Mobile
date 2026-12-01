@@ -1,67 +1,45 @@
-# Notification API + Web Admin (Python Flask + MySQL)
+# Tugas Pemrograman Mobile - Pertemuan 10
+**Dasar-Dasar REST API & Backend Notification API (Python Flask + MySQL + FCM HTTP v1)**.
 
-Backend untuk **Materi 8 (API Fundamental)** dan **Materi 9 (Flutter + API)**.
-Satu aplikasi Flask yang melayani dua client:
+- **Nama:** Ahmad Ilyas
+- **NIM:** 1125170130
+- **Kelas:** TI25KS
+- **Prodi:** Teknik Informatika
 
-```
- Web Admin (browser) ──fetch + X-API-Key──────────┐
-                                                  ▼
-                                         Flask  /api/...  ──► MySQL (kampus_notif)
-                                                  ▲       └─► FCM ──► HP
- Aplikasi Flutter ──http + Bearer Firebase ID token┘
-```
+---
 
-## Struktur
+## Tentang Project
+Project ini lanjutan dari aplikasi Flutter kemarin (Firebase Auth & Push Notification FCM). Kalau sebelumnya kirim notifikasi masih harus copy-paste FCM token secara manual, di pertemuan ini dibangun backend REST API pakai **Python Flask** dan database **MySQL (Laragon)** lengkap dengan **Web Admin**. Jadi data user, token device HP, dan riwayat notifikasi semuanya tersimpan rapi di database.
 
-```
-notification_api/
-├── app.py              ← titik masuk: daftar blueprint, error handler JSON
-├── config.py           ← membaca .env
-├── db.py               ← koneksi MySQL (PyMySQL) + query_all / query_one / execute
-├── auth.py             ← @require_api_key (web admin) & @require_firebase_user (Flutter)
-├── fcm.py              ← kirim ke FCM HTTP v1 (service account)
-├── responses.py        ← format JSON seragam {success, message, data}
-├── routes/
-│   ├── admin_api.py    ← /api/users, /api/devices, /api/notifications, /api/stats
-│   ├── mobile_api.py   ← /api/me/...  (profil, device, kotak masuk)
-│   └── web.py          ← halaman HTML web admin
-├── templates/          ← send, users, devices, history (data diambil via fetch)
-├── static/api.js       ← fungsi api() untuk memanggil API dari browser
-├── schema.sql          ← struktur database
-├── seed.sql            ← data contoh (opsional)
-├── Dockerfile, docker-compose.yml  ← alternatif menjalankan dengan Docker
-└── API_Postman_Collection.json
-```
+---
 
-## Menjalankan
+## Latihan Dasar HTTP Request di Postman
+File export hasil praktik dasar API menggunakan API publik `https://jsonplaceholder.typicode.com` ada di [pertemuan 10.postman_collection.json](pertemuan%2010.postman_collection.json).
 
-1. **MySQL**: buka Laragon → *Start All*. Import `schema.sql`, lalu `seed.sql` (opsional),
-   lewat HeidiSQL/phpMyAdmin, atau:
+Di dalam collection tersebut ada 6 request yang dicoba:
+- **get daftar data** (`GET /posts`) — mengambil seluruh daftar data posts (status `200 OK`).
+- **get 1 data** (`GET /posts/1`) — mengambil 1 data spesifik berdasarkan ID lewat path parameter.
+- **get dengan filter** (`GET /posts?userId=1`) — memfilter data menggunakan query parameter `userId=1`.
+- **post membuat data** (`POST /posts`) — mengirim body JSON untuk membuat data baru (status `201 Created`).
+- **put** (`PUT /posts/1`) — mengubah isi data pada resource `/posts/1` dengan body JSON baru (`200 OK`).
+- **delete** (`DELETE /posts/1`) — menghapus data pada resource `/posts/1` (`200 OK`).
+
+---
+
+## Cara Menjalankan
+
+1. Jalankan MySQL di **Laragon** (*Start All*), lalu import database `schema.sql` dan `seed.sql` lewat HeidiSQL atau terminal:
    ```bash
    mysql -u root < schema.sql
    mysql -u root < seed.sql
    ```
-2. **Konfigurasi**: salin `.env.example` menjadi `.env`, lalu isi `ADMIN_API_KEY`.
-3. **Service account**: memakai `../notification_sender/service-account.json` (materi 7) secara otomatis,
-   atau taruh `service-account.json` di folder ini.
-4. **Install & jalankan**:
+2. Salin `.env.example` menjadi `.env`, lalu isi `ADMIN_API_KEY`.
+3. Pastikan file `service-account.json` dari Firebase sudah ditaruh di folder `notification_api/`.
+4. Buat virtual environment, install dependensi, dan jalankan server:
    ```bash
-   cd notification_api
    python -m venv venv
-   venv\Scripts\activate          # Windows  (Linux/macOS: source venv/bin/activate)
+   venv\Scripts\activate
    pip install -r requirements.txt
    python app.py
    ```
-5. Buka http://localhost:5000, isi **API Key** di kanan atas, lalu klik **Simpan**.
-
-Saat start, terminal mencetak alamat untuk emulator (`10.0.2.2`) dan untuk HP fisik (IP WiFi laptop).
-
-## Endpoint
-
-| Untuk | Header | Endpoint |
-|---|---|---|
-| Umum | – | `GET /api/health` |
-| Web admin | `X-API-Key` | `GET /api/stats`, `GET/PUT/DELETE /api/users[/<id>]`, `GET /api/prodi`, `GET/DELETE /api/devices[/<id>]`, `GET/POST /api/notifications`, `GET /api/notifications/<id>` |
-| Aplikasi | `Authorization: Bearer <Firebase ID token>` | `POST /api/me/login`, `GET/PUT /api/me`, `POST/DELETE /api/me/devices`, `GET /api/me/notifications`, `PATCH /api/me/notifications/<id>/read`, `PATCH /api/me/notifications/read-all` |
-
-> ⚠️ `.env` dan `service-account.json` berisi rahasia. Keduanya sudah ada di `.gitignore`, jadi jangan dibagikan.
+5. Buka browser ke `http://localhost:5000`, masukkan API Key yang ada di `.env` pada kotak pojok kanan atas, lalu klik **Simpan**.

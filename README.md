@@ -26,6 +26,19 @@ Di dalam collection tersebut ada 6 request yang dicoba:
 
 ---
 
+## Alur Pengujian & Bukti Screenshot
+
+### 1. Tambah Data User & Hubungkan Device di MySQL (HeidiSQL)
+Selain 5 user contoh bawaan dari `seed.sql`, saya menambahkan data user atas nama sendiri (**Ahmad Ilyas**, NIM `1125170130`, email `kcelyaz@test.com`) beserta `firebase_uid` dari akun Firebase ke tabel `users`.
+
+![Tabel Users di HeidiSQL](screenshots/db_users.jpg)
+
+Setelah itu, perangkat HP saya (**Vivo V30E**) beserta FCM token dari aplikasi Flutter kemarin dihubungkan ke `user_id` milik Ahmad Ilyas di tabel `devices`.
+
+![Tabel Devices di HeidiSQL](screenshots/db_devices.jpg)
+
+---
+
 ## Cara Menjalankan
 
 1. Jalankan MySQL di **Laragon** (*Start All*), lalu import database `schema.sql` dan `seed.sql` lewat HeidiSQL atau terminal:

@@ -59,7 +59,7 @@ Pengujian kirim notifikasi dari halaman utama Web Admin ke akun sendiri dengan m
 - **Kirim ke:** Satu user — `Ahmad Ilyas (kcelyaz@test.com · 1 device)`
 - **Judul:** `INFO DARURAT!!!!!`
 - **Isi Pesan:** `HIHUUUUUU PRANKKK EAKK`
-- **URL Gambar:** Link gambar banner
+- **URL Gambar:** https://i.ibb.co.com/wNySQfsv/Whats-App-Image-2026-12-01-at-19-53-31.jpg
 - **Data Tambahan:** `kategori=pengumuman`
 
 ![Form Kirim Notifikasi Web Admin](screenshots/web_kirim_notif.jpg)

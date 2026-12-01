@@ -9,7 +9,7 @@
 ---
 
 ## Tentang Project
-Project ini lanjutan dari aplikasi Flutter kemarin (Firebase Auth & Push Notification FCM). Kalau sebelumnya kirim notifikasi masih harus copy-paste FCM token secara manual, di pertemuan ini dibangun backend REST API pakai **Python Flask** dan database **MySQL (Laragon)** lengkap dengan **Web Admin**. Jadi data user, token device HP, dan riwayat notifikasi semuanya tersimpan rapi di database.
+Project ini lanjutan dari aplikasi Flutter kemarin (Firebase Auth & Push Notification FCM). Kalau sebelumnya kirim notifikasi masih harus copas FCM token secara manual, dsini dibuat backend REST API pakai **Python Flask** dan database **MySQL (Laragon)** lengkap dengan **Web Admin**. Jadi data user, token device HP, dan riwayat notifikasi semuanya tersimpan rapi di database.
 
 ---
 
@@ -70,7 +70,22 @@ Begitu tombol **Kirim Notifikasi** ditekan, Web Admin memanggil endpoint `POST /
 ### 5. Notifikasi Berhasil Masuk ke HP (Vivo V30E)
 Notifikasi yang dikirim dari Web Admin langsung masuk secara real-time di status bar HP Android lengkap dengan judul, isi pesan, dan gambarnya.
 
-![Notifikasi Masuk di HP](screenshots/hp_notif_masuk.jpg)
+<p align="center">
+  <img src="screenshots/hp_notif_masuk.jpg" width="300" alt="Notifikasi Masuk di HP">
+</p>
+
+---
+
+## Ringkasan Endpoint Backend
+- **Umum (tanpa header):** `GET /api/health` untuk cek status server.
+- **Admin API (header `X-API-Key`):**
+  - `GET /api/stats` — ringkasan jumlah user, device, dan notifikasi.
+  - `GET / PUT / DELETE /api/users` — kelola data user (support filter `search`, `prodi`, `role`, `angkatan`).
+  - `GET /api/prodi` — daftar prodi untuk dropdown.
+  - `GET / DELETE /api/devices` — daftar & hapus device terdaftar.
+  - `GET / POST /api/notifications` — kirim notifikasi ke FCM sekaligus simpan riwayat ke database.
+- **Mobile API (header `Authorization: Bearer <Firebase ID Token>`):**
+  - `POST /api/me/login`, `GET / PUT /api/me`, `POST / DELETE /api/me/devices`, `GET /api/me/notifications`, `PATCH /api/me/notifications/<id>/read` (untuk integrasi aplikasi Flutter di pertemuan selanjutnya).
 
 ---
 

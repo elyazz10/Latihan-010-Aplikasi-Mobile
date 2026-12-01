@@ -1,4 +1,4 @@
-# Tugas Pemrograman Mobile - Pertemuan 10
+# Tugas Aplikasi Mobile - Pertemuan 10
 **Dasar-Dasar REST API & Backend Notification API (Python Flask + MySQL + FCM HTTP v1)**.
 
 - **Nama:** Ahmad Ilyas
